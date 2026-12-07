@@ -1,11 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { FolderGit2, ExternalLink, Sparkles } from "lucide-react";
+import { ExternalLink, Image as ImageIcon, ArrowRight } from "lucide-react";
 import type { ProjectItem } from "@/types/projects";
 
-function GithubIcon({ className = "w-3 h-3" }: { className?: string }) {
+export function GithubIcon({ className = "w-3 h-3" }: { className?: string }) {
   return (
     <svg className={`${className} fill-current`} viewBox="0 0 24 24" aria-hidden="true">
       <path
@@ -17,114 +18,159 @@ function GithubIcon({ className = "w-3 h-3" }: { className?: string }) {
   );
 }
 
-interface ProjectCardProps {
-  project: ProjectItem;
+interface ProjectImageBoxProps {
+  src?: string;
+  alt: string;
+  placeholderLabel: string;
+  aspectClass?: string;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
-  const { name, tagline, description, technologies, githubUrl, liveUrl, badge } = project;
+export function ProjectImageBox({
+  src,
+  alt,
+  placeholderLabel,
+  aspectClass = "aspect-video",
+}: ProjectImageBoxProps) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const showImage = Boolean(src) && failedSrc !== src;
+
+  return (
+    <div
+      className={`relative ${aspectClass} w-full bg-[#f4efe4] overflow-hidden flex items-center justify-center`}
+    >
+      {showImage && src ? (
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          unoptimized
+          className="object-cover"
+          onError={() => setFailedSrc(src)}
+        />
+      ) : (
+        <div
+          className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center bg-[linear-gradient(to_right,rgba(111,120,91,0.1)_1px,transparent_1px),linear-gradient(to_bottom,rgba(111,120,91,0.1)_1px,transparent_1px)] bg-[size:20px_20px]"
+          role="img"
+          aria-label={alt}
+        >
+          <div className="w-10 h-10 rounded-lg bg-[#ede7d8] border-2 border-[#2c3224] shadow-[1.5px_1.5px_0px_#2c3224] flex items-center justify-center">
+            <ImageIcon className="w-5 h-5 text-[#6f785b]" aria-hidden="true" />
+          </div>
+          <span className="text-[11px] font-mono font-semibold text-[#555f44] leading-snug">
+            {placeholderLabel}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface ProjectCardProps {
+  project: ProjectItem;
+  onSelect: (id: string) => void;
+}
+
+export function ProjectCard({ project, onSelect }: ProjectCardProps) {
+  const { id, name, description, imagePath, githubUrl, liveUrl } = project;
 
   return (
     <motion.article
       whileHover={{ y: -3 }}
       transition={{ duration: 0.18, ease: "easeOut" }}
-      className="flex flex-col justify-between p-4 sm:p-5 rounded-xl bg-[#faf7f0] border-2 border-[#2c3224] shadow-[2.5px_2.5px_0px_rgba(44,50,36,0.35)] hover:shadow-[4px_4px_0px_rgba(44,50,36,0.45)] transition-shadow"
-      aria-labelledby={`project-title-${project.id}`}
+      className="h-full flex flex-col rounded-xl bg-[#faf7f0] border-2 border-[#2c3224] shadow-[3px_3px_0px_rgba(44,50,36,0.3)] hover:shadow-[4px_4px_0px_rgba(44,50,36,0.42)] overflow-hidden transition-shadow"
+      aria-labelledby={`project-title-${id}`}
     >
-      <div className="space-y-3">
-        {/* Card Header: Icon + Titles + Badge */}
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-start gap-2.5">
-            <div
-              className="p-1.5 rounded-lg bg-[#ede7d8] border border-[#2c3224]/40 shadow-[1px_1px_0px_rgba(44,50,36,0.25)] shrink-0"
-              aria-hidden="true"
-            >
-              <FolderGit2 className="w-4 h-4 text-[#e07a38]" />
-            </div>
-            <div>
-              <h3
-                id={`project-title-${project.id}`}
-                className="text-base font-bold text-[#2c3224] tracking-tight leading-snug"
-              >
-                {name}
-              </h3>
-              <p className="text-xs font-semibold text-[#e07a38] tracking-wide">
-                {tagline}
-              </p>
-            </div>
-          </div>
+      {/* Top 16:9 Image / Placeholder */}
+      <button
+        type="button"
+        onClick={() => onSelect(id)}
+        aria-label={`Open details for ${name}`}
+        className="w-full border-b-2 border-[#2c3224] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6f785b]"
+      >
+        <ProjectImageBox
+          src={imagePath}
+          alt={`${name} preview`}
+          placeholderLabel={`${name} Preview`}
+          aspectClass="aspect-video"
+        />
+      </button>
 
-          {badge && (
-            <span className="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#e8e2d2] border border-[#2c3224]/30 text-[#555f44] shrink-0">
-              {badge}
-            </span>
-          )}
+      {/* Card Content */}
+      <div className="flex flex-col flex-1 p-3.5 sm:p-4 gap-2.5">
+        <div className="flex items-start justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => onSelect(id)}
+            className="text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6f785b] rounded"
+          >
+            <h3
+              id={`project-title-${id}`}
+              className="text-base font-bold text-[#2c3224] group-hover:text-[#e07a38] transition-colors tracking-tight leading-snug"
+            >
+              {name}
+            </h3>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onSelect(id)}
+            aria-label={`View details for ${name}`}
+            className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#ebe4d5] hover:bg-[#dfd5c2] border border-[#2c3224]/40 text-[10px] font-mono font-semibold text-[#2c3224] transition-colors cursor-pointer"
+          >
+            <span>Details</span>
+            <ArrowRight className="w-2.5 h-2.5" aria-hidden="true" />
+          </button>
         </div>
 
-        {/* Project Description */}
-        <p className="text-xs leading-relaxed text-[#444c37]">
+        {/* Exact Card Description */}
+        <p className="text-xs leading-relaxed text-[#444c37] flex-1">
           {description}
         </p>
 
-        {/* Technology Chips */}
-        <div className="flex flex-wrap gap-1.5 pt-1" aria-label="Technologies used">
-          {technologies.map((tech) => (
-            <span
-              key={tech}
-              className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ebe4d5] border border-[#2c3224]/20 text-[#363e2d] select-none"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Card Footer: Links or URL Status Indicators */}
-      <div className="pt-3.5 mt-3.5 border-t border-[#e2dbcd] flex items-center justify-between text-xs font-mono">
-        {/* GitHub / Source Link */}
-        <div>
-          {githubUrl ? (
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#ede7d8] hover:bg-[#e2dac9] text-[#2c3224] border border-[#2c3224] text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]"
-              aria-label={`View ${name} source on GitHub`}
-            >
-              <GithubIcon className="w-3 h-3" />
-              <span>Source</span>
-            </a>
-          ) : (
-            <span
-              className="inline-flex items-center gap-1 text-[11px] text-[#869176]"
-              title="Repository link will be linked when provided"
-            >
-              <GithubIcon className="w-3 h-3 opacity-60" />
-              <span>Repo pending</span>
-            </span>
-          )}
-        </div>
-
-        {/* Live Demo Link */}
-        <div>
+        {/* Card Footer: Website & GitHub Buttons */}
+        <div className="pt-3 mt-auto border-t border-[#e2dbcd] flex items-center justify-between gap-2 text-xs font-mono">
           {liveUrl ? (
             <a
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#6f785b] hover:bg-[#5f684c] text-white border border-[#2c3224] text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]"
-              aria-label={`View live demo of ${name}`}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#6f785b] hover:bg-[#5f684c] text-white border border-[#2c3224] shadow-[1px_1px_0px_#2c3224] text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]"
+              aria-label={`Visit ${name} website`}
             >
-              <span>Demo</span>
-              <ExternalLink className="w-3 h-3" />
+              <span>Website</span>
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
           ) : (
             <span
-              className="inline-flex items-center gap-1 text-[11px] text-[#869176]"
-              title="Deployment link will be linked when provided"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#f2ecde] border border-[#d6ccb6] text-[11px] text-[#869176] select-none"
+              title="Website link will be linked when provided"
+              aria-disabled="true"
             >
-              <Sparkles className="w-3 h-3 text-[#e07a38]/70" />
-              <span>Demo pending</span>
+              <span>Website pending</span>
+              <ExternalLink className="w-3 h-3 opacity-60" aria-hidden="true" />
+            </span>
+          )}
+
+          {githubUrl ? (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#ede7d8] hover:bg-[#e2dac9] text-[#2c3224] border border-[#2c3224] shadow-[1px_1px_0px_#2c3224] text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]"
+              aria-label={`View ${name} on GitHub`}
+            >
+              <GithubIcon className="w-3 h-3" />
+              <span>GitHub</span>
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+          ) : (
+            <span
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#f2ecde] border border-[#d6ccb6] text-[11px] text-[#869176] select-none"
+              title="Repository link will be linked when provided"
+              aria-disabled="true"
+            >
+              <GithubIcon className="w-3 h-3 opacity-60" />
+              <span>Repo pending</span>
             </span>
           )}
         </div>
