@@ -4,6 +4,8 @@ export interface SkillGroup {
 }
 
 export interface EducationEntry {
+  title: string;
+  institution: string;
   degree: string;
   description: string;
   type: string;
@@ -14,6 +16,7 @@ export interface EducationEntry {
 
 export interface ExperienceEntry {
   role: string;
+  organization: string;
   description: string;
   type: string;
   period: string;

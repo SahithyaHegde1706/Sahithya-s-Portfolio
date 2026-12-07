@@ -8,7 +8,9 @@ export const RESUME_DATA: ResumeData = {
 
   education: [
     {
-      degree: "Bachelor of Engineering in Computer Engineering",
+      title: "Bachelor of Engineering in Computer Engineering",
+      institution: "Bharati Vidyapeeth College of Engineering",
+      degree: "B.E. Computer Engineering",
       description: "B.E. Computer Engineering at Bharati Vidyapeeth College of Engineering",
       type: "Education",
       period: "2024 – 2028",
@@ -20,7 +22,18 @@ export const RESUME_DATA: ResumeData = {
 
   experience: [
     {
+      role: "Full Stack Web Development Intern",
+      organization: "ERP TITANS",
+      description: "Full Stack Web Development Intern at ERP TITANS",
+      type: "Internship",
+      period: "1 September 2026 – 30 November 2026",
+      details:
+        "Successfully completed a three-month internship at ERP TITANS as a Web Development Intern. During this period, I worked on designing and developing the company's official website, erptitans.com, demonstrating technical skills, dedication and a strong willingness to learn.",
+      technologies: [],
+    },
+    {
       role: "Web Development Intern",
+      organization: "Innovexis",
       description: "Web Development Intern at Innovexis",
       type: "Internship",
       period: "15 January 2026 – 15 April 2026",
