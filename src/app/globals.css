@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-mono), monospace;
+  --color-retro-cream: #f4efe4;
+  --color-retro-cream-light: #faf7f0;
+  --color-retro-cream-dark: #ebe3d3;
+  --color-retro-olive: #6f785b;
+  --color-retro-olive-dark: #4b523e;
+  --color-retro-olive-light: #899373;
+  --color-retro-yellow: #f6d258;
+  --color-retro-yellow-dark: #e5b932;
+  --color-retro-blue: #5d93ce;
+  --color-retro-orange: #e07a38;
+  --color-retro-border: #2c3224;
+}
+
+/* Subtle cream graph-paper background pattern */
+.retro-grid-bg {
+  background-color: #f4efe4;
+  background-image:
+    linear-gradient(to right, rgba(111, 120, 91, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(111, 120, 91, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: center center;
+}
+
+/* Layered desktop composition: the title stays centered while folders orbit it. */
+.desktop-stage {
+  position: relative;
+  min-height: clamp(34rem, calc(100vh - 9.75rem), 47rem);
+}
+
+.desktop-title {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: min(64%, 48rem);
+  transform: translate(-50%, -50%);
+}
+
+.desktop-title-heading {
+  font-size: clamp(2.7rem, 8vw, 7.5rem);
+  letter-spacing: clamp(0.12em, 0.65vw, 0.32em);
+  padding-left: clamp(0.12em, 0.65vw, 0.32em);
+  white-space: nowrap;
+}
+
+.desktop-icon-field {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.desktop-icon-slot {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  width: clamp(8.5rem, 13vw, 10.5rem);
+}
+
+.desktop-icon-profile {
+  top: 3%;
+  left: 5%;
+}
+
+.desktop-icon-projects {
+  top: 10%;
+  right: 10%;
+}
+
+.desktop-icon-skills {
+  top: 34%;
+  left: 1%;
+}
+
+.desktop-icon-education {
+  top: 43%;
+  right: -0.75rem;
+}
+
+.desktop-icon-hackathons {
+  bottom: 25%;
+  left: 8%;
+}
+
+.desktop-icon-blogs {
+  bottom: 19%;
+  right: 9%;
+}
+
+.desktop-icon-contact {
+  bottom: 4%;
+  left: 27%;
+}
+
+.desktop-icon-resume {
+  bottom: 6%;
+  right: 27%;
+}
+
+@media (max-width: 767px) {
+  .desktop-stage {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .desktop-title {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    transform: none;
+    padding: clamp(2rem, 9vw, 3.5rem) 0 clamp(1.5rem, 7vw, 2.75rem);
+  }
+
+  .desktop-title-heading {
+    font-size: clamp(2.25rem, 13vw, 4.5rem);
+    letter-spacing: 0.1em;
+    padding-left: 0.1em;
+  }
+
+  .desktop-icon-field {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.25rem 0.5rem;
+    padding: 0 0.25rem 1.5rem;
+  }
+
+  .desktop-icon-slot {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+}
+
+/* Retro borders and bevels */
+.retro-border {
+  border: 2px solid #2c3224;
+}
+
+.retro-border-thick {
+  border: 2.5px solid #2c3224;
+}
+
+.retro-border-subtle {
+  border: 1.5px solid rgba(44, 50, 36, 0.7);
+}
+
+/* Retro hard drop shadows */
+.retro-shadow-sm {
+  box-shadow: 2px 2px 0px rgba(44, 50, 36, 0.35);
+}
+
+.retro-shadow {
+  box-shadow: 3px 3px 0px rgba(44, 50, 36, 0.4);
+}
+
+.retro-shadow-lg {
+  box-shadow: 6px 6px 0px rgba(44, 50, 36, 0.45);
+}
+
+/* Retro dock horizontal bar */
+.retro-dock-bar {
+  background-color: #6f785b;
+  border-top: 2.5px solid #3d4432;
+  border-bottom: 2.5px solid #3d4432;
+}
+
+/* Vintage window titlebar */
+.retro-titlebar {
+  background-color: #6f785b;
+  color: #ffffff;
+  font-family: var(--font-mono), monospace;
+}
+
+/* Print-friendly optimization for resume */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 24px;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
