@@ -65,6 +65,81 @@ export function ProjectImageBox({
   );
 }
 
+interface ProjectActionLinksProps {
+  name: string;
+  liveUrl?: string;
+  githubUrl?: string;
+  variant?: "card" | "detail";
+}
+
+export function ProjectActionLinks({
+  name,
+  liveUrl,
+  githubUrl,
+  variant = "card",
+}: ProjectActionLinksProps) {
+  const websiteHref = liveUrl?.trim() || "";
+  const githubHref = githubUrl?.trim() || "";
+  const isDetail = variant === "detail";
+
+  const websiteClass = isDetail
+    ? "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#6f785b] hover:bg-[#5f684c] text-white border-2 border-[#2c3224] shadow-[2px_2px_0px_#2c3224] font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0"
+    : "flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#6f785b] hover:bg-[#5f684c] text-white border border-[#2c3224] shadow-[1px_1px_0px_#2c3224] text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]";
+
+  const githubClass = isDetail
+    ? "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#ede7d8] hover:bg-[#e2dac9] text-[#2c3224] border-2 border-[#2c3224] shadow-[2px_2px_0px_#2c3224] font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0"
+    : "flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#ede7d8] hover:bg-[#e2dac9] text-[#2c3224] border border-[#2c3224] shadow-[1px_1px_0px_#2c3224] text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]";
+
+  const iconSize = isDetail ? "w-3.5 h-3.5" : "w-3 h-3";
+
+  return (
+    <>
+      {websiteHref ? (
+        <a
+          href={websiteHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={websiteClass}
+          aria-label={`Visit ${name} website`}
+        >
+          <span>Website</span>
+          <ExternalLink className={iconSize} aria-hidden="true" />
+        </a>
+      ) : (
+        <span
+          className={`${websiteClass} opacity-50 pointer-events-none select-none`}
+          aria-disabled="true"
+        >
+          <span>Website unavailable</span>
+          <ExternalLink className={iconSize} aria-hidden="true" />
+        </span>
+      )}
+
+      {githubHref ? (
+        <a
+          href={githubHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={githubClass}
+          aria-label={`View ${name} on GitHub`}
+        >
+          <GithubIcon className={iconSize} />
+          <span>GitHub</span>
+          <ExternalLink className={iconSize} aria-hidden="true" />
+        </a>
+      ) : (
+        <span
+          className={`${githubClass} opacity-50 pointer-events-none select-none`}
+          aria-disabled="true"
+        >
+          <GithubIcon className={iconSize} />
+          <span>GitHub unavailable</span>
+        </span>
+      )}
+    </>
+  );
+}
+
 interface ProjectCardProps {
   project: ProjectItem;
   onSelect: (id: string) => void;
@@ -129,50 +204,12 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
 
         {/* Card Footer: Website & GitHub Buttons */}
         <div className="pt-3 mt-auto border-t border-[#e2dbcd] flex items-center justify-between gap-2 text-xs font-mono">
-          {liveUrl ? (
-            <a
-              href={liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#6f785b] hover:bg-[#5f684c] text-white border border-[#2c3224] shadow-[1px_1px_0px_#2c3224] text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]"
-              aria-label={`Visit ${name} website`}
-            >
-              <span>Website</span>
-              <ExternalLink className="w-3 h-3" aria-hidden="true" />
-            </a>
-          ) : (
-            <span
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#f2ecde] border border-[#d6ccb6] text-[11px] text-[#869176] select-none"
-              title="Website link will be linked when provided"
-              aria-disabled="true"
-            >
-              <span>Website pending</span>
-              <ExternalLink className="w-3 h-3 opacity-60" aria-hidden="true" />
-            </span>
-          )}
-
-          {githubUrl ? (
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#ede7d8] hover:bg-[#e2dac9] text-[#2c3224] border border-[#2c3224] shadow-[1px_1px_0px_#2c3224] text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]"
-              aria-label={`View ${name} on GitHub`}
-            >
-              <GithubIcon className="w-3 h-3" />
-              <span>GitHub</span>
-              <ExternalLink className="w-3 h-3" aria-hidden="true" />
-            </a>
-          ) : (
-            <span
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#f2ecde] border border-[#d6ccb6] text-[11px] text-[#869176] select-none"
-              title="Repository link will be linked when provided"
-              aria-disabled="true"
-            >
-              <GithubIcon className="w-3 h-3 opacity-60" />
-              <span>Repo pending</span>
-            </span>
-          )}
+          <ProjectActionLinks
+            name={name}
+            liveUrl={liveUrl}
+            githubUrl={githubUrl}
+            variant="card"
+          />
         </div>
       </div>
     </motion.article>

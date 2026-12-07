@@ -7,10 +7,9 @@ import {
   Mail,
   Filter,
   ArrowLeft,
-  ExternalLink,
   Code2,
 } from "lucide-react";
-import { ProjectCard, ProjectImageBox, GithubIcon } from "../ProjectCard";
+import { ProjectCard, ProjectImageBox, ProjectActionLinks } from "../ProjectCard";
 import { PROJECTS } from "@/data/projects";
 import type { ProjectItem } from "@/types/projects";
 import type { WindowId } from "@/types/desktop";
@@ -106,50 +105,12 @@ function ProjectDetailView({ project, onBack }: ProjectDetailViewProps) {
 
         {/* Links */}
         <div className="flex flex-wrap items-center gap-3 pt-1 font-mono text-xs">
-          {project.liveUrl ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#6f785b] hover:bg-[#5f684c] text-white border-2 border-[#2c3224] shadow-[2px_2px_0px_#2c3224] font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0"
-              aria-label={`Visit ${project.name} website`}
-            >
-              <span>Website</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-          ) : (
-            <span
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#f2ecde] border border-[#d6ccb6] text-[#869176] select-none"
-              title="Website link will be linked when provided"
-              aria-disabled="true"
-            >
-              <span>Website pending</span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
-            </span>
-          )}
-
-          {project.githubUrl ? (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#ede7d8] hover:bg-[#e2dac9] text-[#2c3224] border-2 border-[#2c3224] shadow-[2px_2px_0px_#2c3224] font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0"
-              aria-label={`View ${project.name} on GitHub`}
-            >
-              <GithubIcon className="w-3.5 h-3.5" />
-              <span>GitHub</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-          ) : (
-            <span
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#f2ecde] border border-[#d6ccb6] text-[#869176] select-none"
-              title="Repository link will be linked when provided"
-              aria-disabled="true"
-            >
-              <GithubIcon className="w-3.5 h-3.5 opacity-60" />
-              <span>Repo pending</span>
-            </span>
-          )}
+          <ProjectActionLinks
+            name={project.name}
+            liveUrl={project.liveUrl}
+            githubUrl={project.githubUrl}
+            variant="detail"
+          />
         </div>
       </div>
     </div>

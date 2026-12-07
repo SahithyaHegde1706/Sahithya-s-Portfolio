@@ -9,7 +9,7 @@ export interface ProjectItem {
   /** Optional local thumbnail path under public/projects/ (e.g. "/projects/cleancity.png"). */
   imagePath?: string;
   technologies: string[];
-  githubUrl?: string;
-  liveUrl?: string;
+  githubUrl: string;
+  liveUrl: string;
   badge?: string;
 }
