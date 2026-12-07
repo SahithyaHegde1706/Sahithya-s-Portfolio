@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import {
   BookOpen,
@@ -32,6 +32,7 @@ function getCategoryStyle(category: string) {
 }
 
 export function BlogsContent({ onNavigate, onClose }: BlogsContentProps) {
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   return (
     <div className="space-y-5">
       {/* Header */}
@@ -127,14 +128,17 @@ export function BlogsContent({ onNavigate, onClose }: BlogsContentProps) {
 
             {/* Image or Retro Placeholder */}
             {post.image &&
-              (post.image.src ? (
-                <div className="relative w-full aspect-[16/9] rounded-lg overflow-hidden border-2 border-[#2c3224] bg-[#ede7d8] shadow-[2px_2px_0px_rgba(44,50,36,0.2)]">
+              (post.image.src && !failedImages[post.id] ? (
+                <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border-2 border-[#2c3224] bg-[#f4efe4] shadow-[2px_2px_0px_rgba(44,50,36,0.2)]">
                   <Image
                     src={post.image.src}
                     alt={post.image.alt}
                     fill
                     unoptimized
-                    className="object-cover"
+                    className="object-contain"
+                    onError={() =>
+                      setFailedImages((prev) => ({ ...prev, [post.id]: true }))
+                    }
                   />
                 </div>
               ) : (

@@ -39,7 +39,8 @@ export const BLOG_POSTS: BlogPost[] = [
       "Received some amazing goodies from Unstop as a token of appreciation for consistency and continuous participation. Grateful for the recognition and motivation to keep going! 💙",
     tags: ["Unstop", "Consistency", "KeepLearning"],
     image: {
-      alt: "Unstop appreciation goodies photograph placeholder",
+      src: "/blogs/unstop-goodies.jpg",
+      alt: "Unstop appreciation goodies photograph",
       placeholderTitle: "Unstop Goodies Photo Placeholder",
       placeholderHint: "Add your Unstop goodies image path in src/data/blogs.ts",
     },
@@ -53,7 +54,8 @@ export const BLOG_POSTS: BlogPost[] = [
     summary: `On 15th September 2025, I participated in CodeClash.\n\nAmong 250+ participants, I made it to the Top 30 and eventually secured a ${CODECLASH_ACHIEVEMENT_RANK} position! Grateful for the experience! 💻`,
     tags: ["CodeClash", "CodingCompetition"],
     image: {
-      alt: "CodeClash certificate and event photographs placeholder",
+      src: "/blogs/code-clash-certificate.webp",
+      alt: "Code Clash 2025 certificate photograph",
       placeholderTitle: "CodeClash Certificate & Event Photos Placeholder",
       placeholderHint: "Add your CodeClash certificate/event image path in src/data/blogs.ts",
     },
