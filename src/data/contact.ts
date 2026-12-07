@@ -1,19 +1,12 @@
 import type { ContactConfig } from "@/types/contact";
 
-/**
- * Contact Configuration for Sahithya's Portfolio.
- * 
- * Update this file to configure your email, social profile URLs, and handles.
- * Set `isConfigured: true` when you supply your real links.
- */
 export const CONTACT_CONFIG: ContactConfig = {
   headline: "Let's connect and build something meaningful.",
   invitation:
     "Whether you'd like to collaborate on an open-source project, discuss a full-stack opportunity, or simply say hello — my inbox is always open.",
   
-  // Update this to your real email address
-  email: "sahithya.placeholder@example.com",
-  isEmailConfigured: false, // Set to true after adding your email
+    email: "sahithyahegde2917@gmail.com",
+  isEmailConfigured: true,
 
   location: "Open to Remote & Global Collaborations",
 
