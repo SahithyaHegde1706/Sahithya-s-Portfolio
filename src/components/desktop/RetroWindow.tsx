@@ -6,7 +6,7 @@ import { X, FolderGit2, Mail, FileText, User, Code2, GraduationCap, Trophy, Book
 import { ProfileContent } from "./windows/ProfileContent";
 import { WorksContent } from "./windows/WorksContent";
 import { ContactContent } from "./windows/ContactContent";
-import { ResumeContent } from "./windows/ResumeContent";
+import { ResumeConfirmContent } from "./windows/ResumeConfirmContent";
 import { SkillsContent } from "./windows/SkillsContent";
 import { EducationContent } from "./windows/EducationContent";
 import { HackathonsContent } from "./windows/HackathonsContent";
@@ -33,7 +33,8 @@ export function RetroWindow({ activeWindow, onClose, onNavigate = () => {} }: Re
 
   if (!activeWindow) return null;
 
-  const isWide = activeWindow === "projects" || activeWindow === "resume" || activeWindow === "skills" || activeWindow === "hackathons";
+  const isConfirmDialog = activeWindow === "resume";
+  const isWide = activeWindow === "projects" || activeWindow === "skills" || activeWindow === "hackathons";
   const isMedium = activeWindow === "contact" || activeWindow === "education" || activeWindow === "blogs";
 
   const getWindowDetails = (id: NonNullable<WindowId>) => {
@@ -61,10 +62,10 @@ export function RetroWindow({ activeWindow, onClose, onNavigate = () => {} }: Re
         };
       case "resume":
         return {
-          path: "C:\\SAHITHYA\\resume",
-          title: "Curriculum Vitae",
+          path: "Download Resume",
+          title: "Download Resume",
           icon: <FileText className="w-5 h-5 text-[#6f785b]" />,
-          tagline: "Experience, Education & Skills.",
+          tagline: "Would you like to download my resume?",
         };
       case "skills":
         return {
@@ -104,9 +105,10 @@ export function RetroWindow({ activeWindow, onClose, onNavigate = () => {} }: Re
       <div
         className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-6 bg-black/30 backdrop-blur-[2px]"
         onClick={onClose}
-        role="dialog"
+        role={isConfirmDialog ? "alertdialog" : "dialog"}
         aria-modal="true"
         aria-labelledby="window-title"
+        aria-describedby={isConfirmDialog ? "resume-confirm-message" : undefined}
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 14 }}
@@ -115,7 +117,9 @@ export function RetroWindow({ activeWindow, onClose, onNavigate = () => {} }: Re
           transition={{ type: "spring", stiffness: 380, damping: 28 }}
           onClick={(e) => e.stopPropagation()}
           className={`w-full ${
-            isWide
+            isConfirmDialog
+              ? "max-w-md"
+              : isWide
               ? "max-w-2xl md:max-w-3xl lg:max-w-4xl"
               : isMedium
               ? "max-w-xl sm:max-w-2xl md:max-w-3xl"
@@ -153,7 +157,7 @@ export function RetroWindow({ activeWindow, onClose, onNavigate = () => {} }: Re
             ) : activeWindow === "contact" ? (
               <ContactContent onNavigate={onNavigate} onClose={onClose} />
             ) : activeWindow === "resume" ? (
-              <ResumeContent onNavigate={onNavigate} onClose={onClose} />
+              <ResumeConfirmContent onClose={onClose} />
             ) : activeWindow === "skills" ? (
               <SkillsContent onNavigate={onNavigate} onClose={onClose} />
             ) : activeWindow === "education" ? (
