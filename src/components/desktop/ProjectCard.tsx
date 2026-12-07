@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ExternalLink, Image as ImageIcon, ArrowRight } from "lucide-react";
+import { ExternalLink, Image as ImageIcon } from "lucide-react";
 import type { ProjectItem } from "@/types/projects";
 
 export function GithubIcon({ className = "w-3 h-3" }: { className?: string }) {
@@ -44,7 +44,8 @@ export function ProjectImageBox({
           alt={alt}
           fill
           unoptimized
-          className="object-cover"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover object-center"
           onError={() => setFailedSrc(src)}
         />
       ) : (
@@ -69,28 +70,21 @@ interface ProjectActionLinksProps {
   name: string;
   liveUrl?: string;
   githubUrl?: string;
-  variant?: "card" | "detail";
 }
 
 export function ProjectActionLinks({
   name,
   liveUrl,
   githubUrl,
-  variant = "card",
 }: ProjectActionLinksProps) {
   const websiteHref = liveUrl?.trim() || "";
   const githubHref = githubUrl?.trim() || "";
-  const isDetail = variant === "detail";
 
-  const websiteClass = isDetail
-    ? "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#6f785b] hover:bg-[#5f684c] text-white border-2 border-[#2c3224] shadow-[2px_2px_0px_#2c3224] font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0"
-    : "flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#6f785b] hover:bg-[#5f684c] text-white border border-[#2c3224] shadow-[1px_1px_0px_#2c3224] text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]";
+  const websiteClass =
+    "flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#6f785b] hover:bg-[#5f684c] text-white border border-[#2c3224] shadow-[1px_1px_0px_#2c3224] text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]";
 
-  const githubClass = isDetail
-    ? "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#ede7d8] hover:bg-[#e2dac9] text-[#2c3224] border-2 border-[#2c3224] shadow-[2px_2px_0px_#2c3224] font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0"
-    : "flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#ede7d8] hover:bg-[#e2dac9] text-[#2c3224] border border-[#2c3224] shadow-[1px_1px_0px_#2c3224] text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]";
-
-  const iconSize = isDetail ? "w-3.5 h-3.5" : "w-3 h-3";
+  const githubClass =
+    "flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#ede7d8] hover:bg-[#e2dac9] text-[#2c3224] border border-[#2c3224] shadow-[1px_1px_0px_#2c3224] text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]";
 
   return (
     <>
@@ -103,7 +97,7 @@ export function ProjectActionLinks({
           aria-label={`Visit ${name} website`}
         >
           <span>Website</span>
-          <ExternalLink className={iconSize} aria-hidden="true" />
+          <ExternalLink className="w-3 h-3" aria-hidden="true" />
         </a>
       ) : (
         <span
@@ -111,7 +105,7 @@ export function ProjectActionLinks({
           aria-disabled="true"
         >
           <span>Website unavailable</span>
-          <ExternalLink className={iconSize} aria-hidden="true" />
+          <ExternalLink className="w-3 h-3" aria-hidden="true" />
         </span>
       )}
 
@@ -123,16 +117,16 @@ export function ProjectActionLinks({
           className={githubClass}
           aria-label={`View ${name} on GitHub`}
         >
-          <GithubIcon className={iconSize} />
+          <GithubIcon className="w-3 h-3" />
           <span>GitHub</span>
-          <ExternalLink className={iconSize} aria-hidden="true" />
+          <ExternalLink className="w-3 h-3" aria-hidden="true" />
         </a>
       ) : (
         <span
           className={`${githubClass} opacity-50 pointer-events-none select-none`}
           aria-disabled="true"
         >
-          <GithubIcon className={iconSize} />
+          <GithubIcon className="w-3 h-3" />
           <span>GitHub unavailable</span>
         </span>
       )}
@@ -142,10 +136,9 @@ export function ProjectActionLinks({
 
 interface ProjectCardProps {
   project: ProjectItem;
-  onSelect: (id: string) => void;
 }
 
-export function ProjectCard({ project, onSelect }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const { id, name, description, imagePath, githubUrl, liveUrl } = project;
 
   return (
@@ -155,47 +148,24 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       className="h-full flex flex-col rounded-xl bg-[#faf7f0] border-2 border-[#2c3224] shadow-[3px_3px_0px_rgba(44,50,36,0.3)] hover:shadow-[4px_4px_0px_rgba(44,50,36,0.42)] overflow-hidden transition-shadow"
       aria-labelledby={`project-title-${id}`}
     >
-      {/* Top 16:9 Image / Placeholder */}
-      <button
-        type="button"
-        onClick={() => onSelect(id)}
-        aria-label={`Open details for ${name}`}
-        className="w-full border-b-2 border-[#2c3224] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6f785b]"
-      >
+      {/* Top 16:9 Project Banner Image */}
+      <div className="w-full border-b-2 border-[#2c3224]">
         <ProjectImageBox
           src={imagePath}
-          alt={`${name} preview`}
+          alt={`${name} banner`}
           placeholderLabel={`${name} Preview`}
           aspectClass="aspect-video"
         />
-      </button>
+      </div>
 
       {/* Card Content */}
       <div className="flex flex-col flex-1 p-3.5 sm:p-4 gap-2.5">
-        <div className="flex items-start justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => onSelect(id)}
-            className="text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6f785b] rounded"
-          >
-            <h3
-              id={`project-title-${id}`}
-              className="text-base font-bold text-[#2c3224] group-hover:text-[#e07a38] transition-colors tracking-tight leading-snug"
-            >
-              {name}
-            </h3>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onSelect(id)}
-            aria-label={`View details for ${name}`}
-            className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#ebe4d5] hover:bg-[#dfd5c2] border border-[#2c3224]/40 text-[10px] font-mono font-semibold text-[#2c3224] transition-colors cursor-pointer"
-          >
-            <span>Details</span>
-            <ArrowRight className="w-2.5 h-2.5" aria-hidden="true" />
-          </button>
-        </div>
+        <h3
+          id={`project-title-${id}`}
+          className="text-base font-bold text-[#2c3224] tracking-tight leading-snug"
+        >
+          {name}
+        </h3>
 
         {/* Exact Card Description */}
         <p className="text-xs leading-relaxed text-[#444c37] flex-1">
@@ -208,7 +178,6 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             name={name}
             liveUrl={liveUrl}
             githubUrl={githubUrl}
-            variant="card"
           />
         </div>
       </div>
