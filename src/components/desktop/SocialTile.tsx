@@ -4,7 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { FileDown } from "lucide-react";
 
-export type SocialPlatform = "linkedin" | "github" | "twitter" | "resume";
+export type SocialPlatform = "linkedin" | "github" | "twitter" | "leetcode" | "resume";
 
 interface SocialTileProps {
   platform: SocialPlatform;
@@ -59,6 +59,44 @@ export function SocialTile({ platform, href, label, download }: SocialTileProps)
               aria-hidden="true"
             >
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          ),
+        };
+
+      case "leetcode":
+        return {
+          bg: "bg-[#faf7f0]",
+          textColor: "text-[#111111]",
+          renderIcon: () => (
+            <svg
+              className="w-6 h-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              {/* Upper-right bracket (black) */}
+              <path
+                d="M17.2 6.7L13.5 3.0L10.3 6.2"
+                stroke="#111111"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Main tilted C curve (LeetCode orange) */}
+              <path
+                d="M7.7 8.8L4.7 11.8C4.1 12.4 4.1 13.3 4.7 13.9L12.1 21.3C12.7 21.9 13.6 21.9 14.2 21.3L19.5 16.0"
+                stroke="#FFA116"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Middle horizontal dash (black) */}
+              <path
+                d="M11.0 12.8H19.8"
+                stroke="#111111"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
             </svg>
           ),
         };

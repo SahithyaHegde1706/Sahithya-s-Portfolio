@@ -35,6 +35,13 @@ export function Dock({ className = "" }: DockProps) {
               label="X (Twitter) Profile"
             />
           </li>
+          <li>
+            <SocialTile
+              platform="leetcode"
+              href="https://leetcode.com/u/SAHITHYA_HEGDE/"
+              label="LeetCode"
+            />
+          </li>
         </ul>
       </nav>
     </footer>
