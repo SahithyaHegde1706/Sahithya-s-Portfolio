@@ -21,14 +21,13 @@ export function ProfileContent({ onNavigate, onClose }: ProfileContentProps) {
         <div className="relative shrink-0">
           <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#dfd6c3] border-2 border-[#2c3224] shadow-[3px_3px_0px_rgba(44,50,36,0.35)] overflow-hidden flex items-center justify-center relative">
             {!imgError ? (
-              // Attempts to load user profile photo if provided in public/
               <Image
-                src="/profile.jpg"
+                src="/profile/profilepic.jpeg"
                 alt="Sahithya Hegde profile photo"
                 width={112}
                 height={112}
                 unoptimized
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-center"
                 onError={() => setImgError(true)}
               />
             ) : null}
