@@ -17,7 +17,7 @@ export function Dock({ className = "" }: DockProps) {
           <li>
             <SocialTile
               platform="linkedin"
-              href="https://linkedin.com/in/sahithya-hegde"
+              href="https://www.linkedin.com/in/sahithya-hegde-8ab113359"
               label="LinkedIn Profile"
             />
           </li>
@@ -31,14 +31,14 @@ export function Dock({ className = "" }: DockProps) {
           <li>
             <SocialTile
               platform="twitter"
-              href="https://x.com/sahithya_dev"
+              href="https://x.com/SahithyaHegde17"
               label="X (Twitter) Profile"
             />
           </li>
           <li>
             <SocialTile
               platform="leetcode"
-              href="https://leetcode.com/u/SAHITHYA_HEGDE/"
+              href="https://leetcode.com/u/SahithyaHegde1706/"
               label="LeetCode"
             />
           </li>
