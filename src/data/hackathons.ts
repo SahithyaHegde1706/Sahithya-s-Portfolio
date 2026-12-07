@@ -18,7 +18,7 @@ export interface HackathonEntry {
   date?: string;
   shortDescription: string;
   achievement?: string;
-  /** Optional local image path under public/achievements/ (e.g. "/achievements/code-clash.webp"). */
+  /** Optional local image path under public/hackathons/ (e.g. "/hackathons/code-clash.webp"). */
   imagePath?: string;
   /** Optional certificate image URL. */
   certificateUrl?: string;
@@ -34,8 +34,8 @@ export interface HackathonsData {
 /**
  * Hackathons & Participation Data for Sahithya Hegde.
  *
- * To use local images, place files inside `public/achievements/`
- * and set `imagePath` (for example: "/achievements/code-clash.webp").
+ * To use local images, place files inside `public/hackathons/`
+ * and set `imagePath` (for example: "/hackathons/code-clash.webp").
  */
 export const HACKATHONS_DATA: HackathonsData = {
   hackathons: [
@@ -46,6 +46,7 @@ export const HACKATHONS_DATA: HackathonsData = {
       shortDescription:
         "Secured 5th Rank in Code Clash, demonstrating problem-solving skills in a competitive environment.",
       achievement: "5th Rank",
+      imagePath: "/hackathons/code-clash.webp",
       certificateUrl: "https://www.sahithyahegde.in/achievements/code-clash.webp",
       imagePlaceholderLabel: "Code Clash Certificate / Event Image",
       sections: [
@@ -103,6 +104,7 @@ export const HACKATHONS_DATA: HackathonsData = {
       date: "6 March 2026",
       shortDescription:
         "Participated in HackHive 2.0, a team-based hackathon where we designed YojanaSathi to improve accessibility to government welfare schemes.",
+      imagePath: "/hackathons/hackhive.webp",
       certificateUrl: "https://www.sahithyahegde.in/achievements/hackhive.webp",
       imagePlaceholderLabel: "HackHive 2.0 Certificate / Event Image",
       sections: [
@@ -155,6 +157,7 @@ export const HACKATHONS_DATA: HackathonsData = {
       date: "7–8 February 2026",
       shortDescription:
         "Participated in Hack With Mumbai 2.0, where our team built City Shield, a Smart Civic Issue Reporting System.",
+      imagePath: "/hackathons/hack-with-mumbai.webp",
       certificateUrl: "https://www.sahithyahegde.in/achievements/hack-with-mumbai.webp",
       imagePlaceholderLabel: "Hack With Mumbai 2.0 Certificate / Event Image",
       technologies: [
@@ -214,6 +217,7 @@ export const HACKATHONS_DATA: HackathonsData = {
       date: "28 March 2025",
       shortDescription:
         "BV Hacks 1.0 was my first-ever hackathon experience and a significant milestone in my development journey.",
+      imagePath: "/hackathons/bv-hacks.webp",
       imagePlaceholderLabel: "BV Hacks 1.0 Event Image Placeholder",
       sections: [
         {
@@ -263,6 +267,7 @@ export const HACKATHONS_DATA: HackathonsData = {
       title: "Build and Grow AI Hackathon 2.0",
       shortDescription:
         "Participated in Build and Grow AI Hackathon 2.0, where our team proposed AI Study Companion for Students, an EduTech solution focused on personalized AI-assisted learning.",
+      imagePath: "/hackathons/build-and-grow-ai.webp",
       certificateUrl: "https://www.sahithyahegde.in/achievements/build-and-grow-ai.jpeg",
       imagePlaceholderLabel: "Build and Grow AI Hackathon 2.0 Certificate / Event Image",
       technologies: [
@@ -331,6 +336,7 @@ export const HACKATHONS_DATA: HackathonsData = {
       date: "9–10 January 2026",
       shortDescription:
         "Participated in Simverse Hackathon, a fast-paced innovation challenge focused on MVP development, teamwork, and product execution.",
+      imagePath: "/hackathons/simverse.webp",
       imagePlaceholderLabel: "Simverse Hackathon Image Placeholder",
       sections: [
         {

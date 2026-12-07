@@ -18,7 +18,6 @@ export const CONTACT_CONFIG: ContactConfig = {
       handle: "@SahithyaHegde1706",
       url: "https://github.com/SahithyaHegde1706",
       isConfigured: true,
-      description: "Explore code repositories, contributions, and open-source projects.",
       icon: "github",
     },
     {
@@ -28,7 +27,6 @@ export const CONTACT_CONFIG: ContactConfig = {
       handle: "in/sahithya-hegde-8ab113359",
       url: "https://www.linkedin.com/in/sahithya-hegde-8ab113359",
       isConfigured: true,
-      description: "Connect for professional updates, career history, and endorsements.",
       icon: "linkedin",
     },
     {
@@ -38,7 +36,6 @@ export const CONTACT_CONFIG: ContactConfig = {
       handle: "@SahithyaHegde17",
       url: "https://x.com/SahithyaHegde17",
       isConfigured: true,
-      description: "Following modern frontend trends, Web3 insights, and DevOps practices.",
       icon: "twitter",
     },
   ],

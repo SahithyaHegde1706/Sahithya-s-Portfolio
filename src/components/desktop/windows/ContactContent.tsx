@@ -172,7 +172,7 @@ export function ContactContent({ onNavigate, onClose }: ContactContentProps) {
           {CONTACT_CONFIG.channels.map((channel) => (
             <div
               key={channel.id}
-              className="p-3.5 rounded-xl bg-[#faf7f0] border-2 border-[#2c3224] shadow-[2px_2px_0px_rgba(44,50,36,0.3)] flex flex-col justify-between gap-3"
+              className="p-3.5 rounded-xl bg-[#faf7f0] border-2 border-[#2c3224] shadow-[2px_2px_0px_rgba(44,50,36,0.3)] flex flex-col justify-between gap-2.5"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
@@ -202,10 +202,6 @@ export function ContactContent({ onNavigate, onClose }: ContactContentProps) {
                 <div className="text-[11px] font-mono font-semibold text-[#e07a38] truncate">
                   {channel.handle}
                 </div>
-
-                <p className="text-[11px] text-[#4c543f] leading-snug">
-                  {channel.description}
-                </p>
               </div>
 
               {channel.isConfigured ? (
@@ -213,7 +209,7 @@ export function ContactContent({ onNavigate, onClose }: ContactContentProps) {
                   href={channel.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full mt-1 px-2.5 py-1.5 rounded-md bg-[#ede7d8] hover:bg-[#e2dac9] text-[#2c3224] border border-[#2c3224] shadow-[1px_1px_0px_#2c3224] text-[11px] font-mono font-semibold flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]"
+                  className="w-full px-2.5 py-1.5 rounded-md bg-[#ede7d8] hover:bg-[#e2dac9] text-[#2c3224] border border-[#2c3224] shadow-[1px_1px_0px_#2c3224] text-[11px] font-mono font-semibold flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-[#6f785b]"
                   aria-label={`Open ${channel.label} in new tab`}
                 >
                   <span>Visit Profile</span>
@@ -221,7 +217,7 @@ export function ContactContent({ onNavigate, onClose }: ContactContentProps) {
                 </a>
               ) : (
                 <span
-                  className="w-full mt-1 px-2.5 py-1.5 rounded-md bg-[#f2ecde] text-[#869176] border border-[#d6ccb6] text-[11px] font-mono flex items-center justify-center gap-1 select-none"
+                  className="w-full px-2.5 py-1.5 rounded-md bg-[#f2ecde] text-[#869176] border border-[#d6ccb6] text-[11px] font-mono flex items-center justify-center gap-1 select-none"
                   title="Configure in src/data/contact.ts to enable link"
                 >
                   <span>Config pending</span>

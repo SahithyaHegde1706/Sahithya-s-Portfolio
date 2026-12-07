@@ -5,7 +5,7 @@ export interface ContactChannel {
   handle: string;
   url: string;
   isConfigured: boolean;
-  description: string;
+  description?: string;
   icon: "mail" | "linkedin" | "github" | "twitter" | "globe";
 }
 

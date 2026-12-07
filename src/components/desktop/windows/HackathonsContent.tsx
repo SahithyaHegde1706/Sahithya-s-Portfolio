@@ -37,7 +37,7 @@ function HackathonImageBox({
   placeholderLabel,
   achievement,
   aspectClass = "aspect-video",
-  objectFitClass = "object-cover",
+  objectFitClass = "object-contain bg-[#faf7f0]",
 }: HackathonImageBoxProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const showImage = Boolean(src) && failedSrc !== src;
@@ -52,6 +52,7 @@ function HackathonImageBox({
           alt={alt}
           fill
           unoptimized
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className={objectFitClass}
           onError={() => setFailedSrc(src)}
         />
@@ -307,12 +308,13 @@ export function HackathonsContent({ onNavigate, onClose }: HackathonsContentProp
                   <div className="border-b-2 border-[#2c3224]">
                     <HackathonImageBox
                       src={hack.imagePath}
-                      alt={`${hack.title} preview`}
+                      alt={`${hack.title} certificate`}
                       placeholderLabel={
                         hack.imagePlaceholderLabel ?? `${hack.title} Placeholder`
                       }
                       achievement={hack.achievement}
                       aspectClass="aspect-video"
+                      objectFitClass="object-contain bg-[#faf7f0]"
                     />
                   </div>
 
